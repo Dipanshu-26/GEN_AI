@@ -1,0 +1,67 @@
+1.go to command prompt to set environment
+2. python -m venv .venv
+    (will create .venv folder)
+3. .venv\Scripts\activate.bat 
+    (After activation, your CMD prompt will look like this: ==> (.venv) D:\mydata\GenAIAgenticAI-New\dailyPractice>)    
+ 
+Install Groq library
+Open CMD or VS Code terminal:
+pip install groq
+(pip install groq google-genai huggingface_hub python-dotenv)
+
+
+2. pip install python-dotenv
+
+3. Get Groq API Key
+    1. Visit Groq Console.
+    2. Sign up or log in.
+    3. Navigate to API Keys.
+    4. Click Create API Key.
+    5. Copy your API key.
+
+4. Create Python file
+        Create groq_demo.py.
+--------------------------------------------------------
+import os
+
+from groq import Groq
+
+client = Groq(
+    api_key=os.environ.get("GROQ_API_KEY"),
+)
+
+chat_completion = client.chat.completions.create(
+    messages=[
+        {
+            "role": "user",
+            "content": "Explain the importance of fast language models",
+        }
+    ],
+    model="llama-3.3-70b-versatile",
+)
+
+print(chat_completion.choices[0].message.content)
+
+---------------------------------------------------------
+from groq import Groq
+
+# Initialize Groq client
+client = Groq(
+    api_key="YOUR_GROQ_API_KEY"
+)
+
+# Send request to AI model
+response = client.chat.completions.create(
+    model="llama-3.3-70b-versatile",
+    messages=[
+        {
+            "role": "user",
+            "content": "Explain Artificial Intelligence in simple words"
+        }
+    ],
+    temperature=0.7,
+    max_tokens=500
+)
+----------------------------------------------------------
+5. Execute the program
+python groq_demo.py

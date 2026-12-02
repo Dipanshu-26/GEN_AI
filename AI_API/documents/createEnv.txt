@@ -1,0 +1,15 @@
+1. go to command prompt
+2. python -m venv .venv
+    (will create .venv folder)
+3. .venv\Scripts\activate.bat 
+    (After activation, your CMD prompt will look like this: ==> (.venv) D:\mydata\GenAIAgenticAI-New\dailyPractice>)    
+4. Install libraries and create files
+For example: pip install openai
+
+python -m pip install --upgrade pip
+pip install openai google-genai huggingface_hub python-dotenv
+
+Or: pip install google-genai  
+or : Install the packages
+
+pip install openai google-genai huggingface_hub python-dotenv
